@@ -46,9 +46,9 @@ window.I18N = {
       'Tu te dis : je postule ici. Excellente idée.',
       'You’re thinking: I’m applying for this. Great idea.',
     ],
-    'Kijk welke jobs er openstaan. Of ontdek eerst hoe je sollicitatie bij DATS 24 verloopt.': [
-      'Découvre les postes vacants. Ou regarde d’abord comment se déroule ta candidature chez DATS 24.',
-      'See which jobs are open. Or first find out how applying at DATS 24 works.',
+    'Kijk hier hoe je sollicitatie bij DATS 24 verloopt.': [
+      'Découvre ici comment se déroule ta candidature chez DATS 24.',
+      'See here how applying at DATS 24 works.',
     ],
 
     /* Home — hero + intro */
@@ -109,36 +109,36 @@ window.I18N = {
       'Portés par l’énergie positive depuis plus de 50 ans. Car l’énergie positive découvre des possibilités là où d’autres voient des difficultés.',
       'Driven by positive energy for over 50 years. Because positive energy finds possibilities where others see problems.',
     ],
-    'We zien de energietransitie als de kans om een duurzamere wereld te creëren. En we krijgen mensen mee, zonder dat ze aan comfort inboeten.': [
-      'Nous voyons la transition énergétique comme l’occasion de créer un monde plus durable. Et nous embarquons les gens, sans qu’ils perdent en confort.',
-      'We see the energy transition as the chance to create a more sustainable world. And we bring people along, without them giving up comfort.',
+    'We zien de energietransitie als de kans om een duurzamere wereld te creëren. Met positieve energie krijgen we mensen mee in de energietransitie, zonder dat ze aan comfort inboeten.': [
+      'Nous voyons la transition énergétique comme l’occasion de créer un monde plus durable. Avec de l’énergie positive, nous embarquons les gens dans la transition énergétique, sans qu’ils perdent en confort.',
+      'We see the energy transition as the chance to create a more sustainable world. With positive energy we bring people along in the energy transition, without them giving up comfort.',
     ],
     'Hoe we werken': ['Notre façon de travailler', 'How we work'],
     'Samenwerking begint bij samenhang': ['La collaboration commence|par la cohésion', 'Collaboration starts|with cohesion'],
     'Eerlijk en duidelijk': ['Honnête et clair', 'Honest and clear'],
-    'Elke vraag krijgt bij ons een eerlijk en duidelijk antwoord.': [
-      'Chez nous, chaque question reçoit une réponse honnête et claire.',
-      'Every question gets an honest and clear answer from us.',
+    'We vinden dat elke vraag een eerlijk en duidelijk antwoord moet krijgen.': [
+      'Nous trouvons que chaque question mérite une réponse honnête et claire.',
+      'We believe every question deserves an honest and clear answer.',
     ],
     'Verantwoordelijk': ['Responsable', 'Responsible'],
-    'Ieder van ons voelt zich verantwoordelijk voor wat hij of zij doet. In een veilige werkomgeving.': [
-      'Chacun de nous se sent responsable de ce qu’il ou elle fait. Dans un environnement de travail sûr.',
-      'Each of us feels responsible for what he or she does. In a safe working environment.',
+    'We vinden dat ieder van ons zich verantwoordelijk voelt voor wat hij of zij doet.': [
+      'Nous trouvons que chacun de nous se sent responsable de ce qu’il ou elle fait.',
+      'We believe each of us feels responsible for what he or she does.',
     ],
     'No-nonsense': ['No-nonsense', 'No-nonsense'],
-    'Geen omwegen. We vinden dat no-nonsense het best werkt.': [
-      'Pas de détours. Nous trouvons que le no-nonsense fonctionne le mieux.',
-      'No detours. We believe no-nonsense works best.',
+    'We vinden dat no-nonsense het beste werkt.': [
+      'Nous trouvons que le no-nonsense fonctionne le mieux.',
+      'We believe no-nonsense works best.',
     ],
     'Collega’s aan het woord': ['La parole aux collègues', 'Colleagues speak'],
     'Positieve energie, uit eerste hand': ['L’énergie positive,|de première main', 'Positive energy,|first-hand'],
-    '“DATS 24 gaat al een halve eeuw mee. Eerst als dochter van Colruyt Group, nu als deel van Virya Energy. We zijn dan wel in grote handen, we hebben de spirit en aanpak van een groeier. Dagelijkse problemen krijg je hier vaak opgelost met een paar telefoontjes. En ja, je kan je verhaal kwijt aan het Management Team. Daaraan merk je dat hier een open cultuur heerst.”': [
-      '“DATS 24 existe depuis un demi-siècle. D’abord comme filiale de Colruyt Group, aujourd’hui au sein de {virya}. Nous sommes certes entre de grandes mains, mais nous avons l’esprit et l’approche d’une entreprise en pleine croissance. Les problèmes quotidiens se règlent souvent ici en quelques coups de fil. Et oui, tu peux te confier au Management Team. On sent qu’il règne ici une culture ouverte.”',
-      '“DATS 24 has been around for half a century. First as a subsidiary of Colruyt Group, now as part of {virya}. We may be in big hands, but we have the spirit and approach of a grower. Day-to-day problems often get solved here with a couple of phone calls. And yes, you can take your story to the Management Team. That tells you there is an open culture here.”',
+    '“DATS 24 gaat al een halve eeuw mee. Eerst als dochter van de Colruyt Group, nu als deel van Virya Energy, de grootste energieholding van België. Zeg maar: het grootste investeerbare pak geld van België. Net wat we nodig hebben om duurzamere mobiliteit binnen ieders bereik te brengen. We zijn dan wel in grote handen, we hebben de spirit en aanpak van een groeier. Je krijgt bij DATS 24 dagelijkse problemen vaak opgelost met een paar telefoontjes. Trust me, in andere bedrijven kan dat 30 telefoons en 7 meetings kosten. En ja, je kan je verhaal kwijt aan het Management Team. Daaraan merk je dat er hier een open cultuur heerst. En dat is iets waar iedereen beter van wordt.”': [
+      '“DATS 24 existe depuis un demi-siècle. D’abord comme filiale de Colruyt Group, aujourd’hui au sein de {virya}, le plus grand holding énergétique de Belgique. Autrement dit : la plus grande réserve de capital à investir de Belgique. Exactement ce qu’il nous faut pour mettre une mobilité plus durable à la portée de tous. Nous sommes certes entre de grandes mains, mais nous avons l’esprit et l’approche d’une entreprise en pleine croissance. Chez DATS 24, les problèmes quotidiens se règlent souvent en quelques coups de fil. Trust me, dans d’autres entreprises, cela peut coûter 30 appels et 7 réunions. Et oui, tu peux te confier au Management Team. On sent qu’il règne ici une culture ouverte. Et tout le monde y gagne.”',
+      '“DATS 24 has been around for half a century. First as a subsidiary of Colruyt Group, now as part of {virya}, the largest energy holding in Belgium. Put differently: the biggest investable pile of money in Belgium. Exactly what we need to bring more sustainable mobility within everyone’s reach. We may be in big hands, but we have the spirit and approach of a grower. At DATS 24, day-to-day problems often get solved with a couple of phone calls. Trust me, in other companies that can take 30 calls and 7 meetings. And yes, you can take your story to the Management Team. That tells you there is an open culture here. And that is something everyone benefits from.”',
     ],
-    '“Ik ben fier op ons groen bloed, op ons team, op onzen DATS. Wij houden ons sterk in de markt. En willen top of mind zijn voor alternatieven zoals laden, waterstof, HVO… Tegelijk houden we onze tankstations technisch in orde. Met ons team van 24 mensen zorgen we elke dag dat de klant krijgt wat hij verwacht.”': [
-      '“Je suis fier de notre sang vert, de notre équipe, de notre DATS. Nous tenons bon sur le marché. Et nous voulons être top of mind pour les alternatives comme la recharge, l’hydrogène, le {hvo}… En même temps, nous gardons nos stations-service en parfait état technique. Avec notre équipe de 24 personnes, nous veillons chaque jour à ce que le client reçoive ce qu’il attend.”',
-      '“I’m proud of our green blood, of our team, of our DATS. We hold our own in the market. And we want to be top of mind for alternatives such as charging, hydrogen, {hvo}… At the same time we keep our filling stations technically in order. With our team of 24 people we make sure every day that the customer gets what he expects.”',
+    '“Ik ben fier op ons groen bloed, op ons team, op onzen DATS. Vandaag zijn er grote, broodnodige veranderingen en uitdagingen. Wij houden ons sterk in de markt. En willen Top of Mind zijn voor alternatieven zoals laden, waterstof, HVO… Tegelijk houden we onze tankstations technisch in orde. De klant is van ons service en netheid gewend. Met ons team van 24 mensen zorgen we elke dag dat de klant krijgt wat hij verwacht.”': [
+      '“Je suis fier de notre sang vert, de notre équipe, de notre DATS. Aujourd’hui, il y a de grands changements et défis, absolument nécessaires. Nous tenons bon sur le marché. Et nous voulons être Top of Mind pour les alternatives comme la recharge, l’hydrogène, le {hvo}… En même temps, nous gardons nos stations-service en parfait état technique. Le client est habitué à notre service et à notre propreté. Avec notre équipe de 24 personnes, nous veillons chaque jour à ce que le client reçoive ce qu’il attend.”',
+      '“I’m proud of our green blood, of our team, of our DATS. Today there are big, badly needed changes and challenges. We hold our own in the market. And we want to be Top of Mind for alternatives such as charging, hydrogen, {hvo}… At the same time we keep our filling stations technically in order. Customers are used to service and tidiness from us. With our team of 24 people we make sure every day that the customer gets what he expects.”',
     ],
 
     /* Vacancy page */
@@ -150,9 +150,9 @@ window.I18N = {
       'DATS 24 est un spécialiste belge de premier plan de l’énergie et des carburants, avec quelque 150 stations-service dont environ la moitié propose du CNG. Pionniers des carburants alternatifs, nous proposons de l’hydrogène dans plusieurs stations, ainsi que de nombreuses bornes de recharge pour voitures électriques.',
       'DATS 24 is a leading Belgian energy and fuel specialist with around 150 filling stations, about half of which offer CNG. As a pioneer in alternative fuels we offer hydrogen at several stations, along with multiple charging stations for electric cars.',
     ],
-    'We zitten volop in de energietransitie, waarbij elektrisch rijden een speerpunt vormt. Daarom breiden we ons Belgisch netwerk van laadpunten en stations verder uit. Zo maken we elektrisch rijden voor iedereen toegankelijker. Daarvoor zoeken we een Project Coördinator Laadinfrastructuur.': [
-      'Nous sommes en pleine transition énergétique, dont la conduite électrique est un fer de lance. C’est pourquoi nous continuons d’étendre notre réseau belge de points de recharge et de stations. Nous rendons ainsi la conduite électrique plus accessible à tous. Pour cela, nous recherchons un Coordinateur de projet Infrastructure de recharge.',
-      'We are in the middle of the energy transition, with electric driving as a spearhead. That is why we keep expanding our Belgian network of charging points and stations. This makes electric driving more accessible to everyone. For that we are looking for a Project Coordinator Charging Infrastructure.',
+    'We zitten volop in de energietransitie, waarbij elektrisch rijden een speerpunt vormt. Daarom wensen we ons Belgisch netwerk van elektrische laadpunten en stations verder uit te breiden. Zo maken we elektrisch rijden voor iedereen toegankelijker. Daarvoor zijn we op zoek naar een Project Coördinator Laadinfrastructuur.': [
+      'Nous sommes en pleine transition énergétique, dont la conduite électrique est un fer de lance. C’est pourquoi nous souhaitons étendre davantage notre réseau belge de points de recharge électrique et de stations. Nous rendons ainsi la conduite électrique plus accessible à tous. Pour cela, nous sommes à la recherche d’un Coordinateur de projet Infrastructure de recharge.',
+      'We are in the middle of the energy transition, with electric driving as a spearhead. That is why we want to further expand our Belgian network of electric charging points and stations. This makes electric driving more accessible to everyone. For that we are looking for a Project Coordinator Charging Infrastructure.',
     ],
     'Waar jij positieve energie uit haalt': ['Ce qui te donne de l’énergie positive', 'What gives you positive energy'],
     'Je coördineert het installatieproces van de laadinfrastructuur. Die bevindt zich op parkings van winkels, pleinen, garages en dergelijke. Je coördinatie gaat van verkoop tot installatie en activatie.': [
@@ -234,26 +234,25 @@ window.I18N = {
       'Tu contribues à l’indispensable transition énergétique. Tu rends très concrètement notre monde plus durable.',
       'You help bring about the necessary energy transition. You make our world more sustainable in a very concrete way.',
     ],
-    'Je werkt samen met mensen in wederzijds respect. In een veilige werkomgeving, waarin ieder zich verantwoordelijk voelt voor wat hij of zij doet.': [
+    'Je werkt samen met mensen in wederzijds respect voor elkaar. In een veilige werkomgeving, waarin ieder zich verantwoordelijk voelt voor wat hij of zij doet.': [
       'Tu collabores avec des gens dans le respect mutuel. Dans un environnement de travail sûr, où chacun se sent responsable de ce qu’il ou elle fait.',
-      'You work with people in mutual respect. In a safe working environment, where everyone feels responsible for what he or she does.',
+      'You work with people in mutual respect for one another. In a safe working environment, where everyone feels responsible for what he or she does.',
     ],
     'We geloven dat elke vraag een eerlijk en duidelijk antwoord moet krijgen. Dat no-nonsense het beste werkt.': [
       'Nous croyons que chaque question mérite une réponse honnête et claire. Que le no-nonsense fonctionne le mieux.',
       'We believe every question deserves an honest and clear answer. That no-nonsense works best.',
     ],
-    'En: we helpen elkaar vooruit. Want alles draait beter op positieve energie.': [
-      'Et : nous nous aidons à avancer. Car tout tourne mieux à l’énergie positive.',
-      'And: we help each other move forward. Because everything runs better on positive energy.',
+    'En: we helpen elkaar vooruit. Want de wereld draait uiteindelijk op positieve energie.': [
+      'Et : nous nous aidons à avancer. Car au bout du compte, le monde tourne à l’énergie positive.',
+      'And: we help each other move forward. Because in the end the world runs on positive energy.',
     ],
-    'Je denkt: hier solliciteer ik voor.': ['Tu te dis : je postule ici.', 'You’re thinking: I’m applying for this.'],
     'Locatie': ['Lieu', 'Location'],
     'Werkregime': ['Régime de travail', 'Working arrangement'],
     'Team': ['Équipe', 'Team'],
     'Extra': ['Extra', 'Extra'],
     'Halle, België': ['Hal, Belgique', 'Halle, Belgium'],
     'Bedrijfswagen inbegrepen': ['Voiture de société comprise', 'Company car included'],
-    'Zo verloopt je sollicitatie bij DATS 24': ['Le déroulement de ta candidature chez DATS 24', 'How applying at DATS 24 works'],
+    'Kijk hier hoe je sollicitatie bij DATS 24 verloopt': ['Découvre ici comment se déroule ta candidature chez DATS 24', 'See here how applying at DATS 24 works'],
     /* Apply form */
     'Solliciteren': ['Postuler', 'Apply'],
     'Volledige naam *': ['Nom complet *', 'Full name *'],
