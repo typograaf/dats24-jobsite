@@ -174,11 +174,15 @@ body { -webkit-user-select: none; user-select: none; }
 .header.is-scrolled::before { opacity: 1; }
 .header.is-hidden { transform: translateY(-110%); }
 
-.header__logo { display: block; }
-.header__logo img { width: 7.722rem; height: 2.5rem; min-width: 96px; min-height: 32px; }
-/* Home: the logo opens large and settles to its normal size once you scroll */
-.page--home .header__logo img { transform-origin: 0 0; transition: transform 0.5s var(--ease); }
-.page--home .header:not(.is-scrolled) .header__logo img { transform: scale(2.5); }
+.header__logo { display: block; width: max(7.722rem, 96px); height: max(2.5rem, 32px); }
+.header__logo img {
+  display: block; max-width: none;
+  width: calc(max(7.722rem, 96px) * var(--logo-scale, 1)); height: calc(max(2.5rem, 32px) * var(--logo-scale, 1));
+}
+/* Home: the logo opens large and settles to its normal size once you scroll.
+   Real width/height, not a transform: Safari scales a transformed SVG as a bitmap. */
+.page--home .header__logo img { transition: width 0.5s var(--ease), height 0.5s var(--ease); }
+.page--home .header:not(.is-scrolled) { --logo-scale: 2.5; }
 
 .header__right { display: flex; align-items: center; gap: 3rem; }
 .nav { display: flex; align-items: center; gap: 1.5rem; }
@@ -591,9 +595,9 @@ input, textarea { -webkit-user-select: text; user-select: text; }
   }
   .header { padding: 20px var(--gutter) 0; }
   .header.is-scrolled { padding: 10px var(--gutter); }
-  .page--home .header:not(.is-scrolled) .header__logo img { transform: scale(2); }
-  @media (max-width: 480px) { .page--home .header:not(.is-scrolled) .header__logo img { transform: scale(1.6); } }
-  @media (max-width: 359px) { .page--home .header:not(.is-scrolled) .header__logo img { transform: scale(1.3); } }
+  .page--home .header:not(.is-scrolled) { --logo-scale: 2; }
+  @media (max-width: 480px) { .page--home .header:not(.is-scrolled) { --logo-scale: 1.6; } }
+  @media (max-width: 359px) { .page--home .header:not(.is-scrolled) { --logo-scale: 1.3; } }
   .header__right { gap: 12px; }
 
   .hero { flex-direction: column; height: auto; }
