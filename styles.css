@@ -176,6 +176,9 @@ body { -webkit-user-select: none; user-select: none; }
 
 .header__logo { display: block; }
 .header__logo img { width: 7.722rem; height: 2.5rem; min-width: 96px; min-height: 32px; }
+/* Home: the logo opens large and settles to its normal size once you scroll */
+.page--home .header__logo img { transform-origin: 0 0; transition: transform 0.5s var(--ease); }
+.page--home .header:not(.is-scrolled) .header__logo img { transform: scale(2.5); }
 
 .header__right { display: flex; align-items: center; gap: 3rem; }
 .nav { display: flex; align-items: center; gap: 1.5rem; }
@@ -588,6 +591,9 @@ input, textarea { -webkit-user-select: text; user-select: text; }
   }
   .header { padding: 20px var(--gutter) 0; }
   .header.is-scrolled { padding: 10px var(--gutter); }
+  .page--home .header:not(.is-scrolled) .header__logo img { transform: scale(2); }
+  @media (max-width: 480px) { .page--home .header:not(.is-scrolled) .header__logo img { transform: scale(1.6); } }
+  @media (max-width: 359px) { .page--home .header:not(.is-scrolled) .header__logo img { transform: scale(1.3); } }
   .header__right { gap: 12px; }
 
   .hero { flex-direction: column; height: auto; }
