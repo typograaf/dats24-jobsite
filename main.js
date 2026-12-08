@@ -3,7 +3,6 @@
   const doc = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
@@ -57,7 +56,7 @@
   const applyLang = () => {
     i18nItems.forEach((it) => {
       it.el.innerHTML = lang === 'nl' ? it.nl : renderString(it[lang], it.br);
-      if (it.el.matches('[data-split], [data-scrub]')) splitWords(it.el);
+      if (it.el.matches('[data-split]')) splitWords(it.el);
     });
     doc.lang = lang;
     document.title = lang === 'nl' ? nlTitle : (I.title[nlTitle] || [])[LANGS.indexOf(lang) - 1] || nlTitle;
@@ -78,8 +77,8 @@
     applyLang();
   };
 
-  if (lang === 'nl') $$('[data-split], [data-scrub]').forEach(splitWords);
-  else { applyLang(); $$('[data-split], [data-scrub]').forEach((el) => { if (!$('.w', el)) splitWords(el); }); }
+  if (lang === 'nl') $$('[data-split]').forEach(splitWords);
+  else { applyLang(); $$('[data-split]').forEach((el) => { if (!$('.w', el)) splitWords(el); }); }
 
   /* ---------- Stagger ---------- */
   $$('[data-stagger]').forEach((parent) => {
@@ -89,40 +88,24 @@
   });
 
   /* ---------- Reveal on scroll ---------- */
-  const countUp = (el) => {
-    const to = +el.dataset.count, from = +(el.dataset.from || 0), suffix = el.dataset.suffix || '';
-    if (reduced) return;
-    const dur = 1800, t0 = performance.now();
-    const tick = (now) => {
-      const p = clamp((now - t0) / dur);
-      el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 4))) + suffix;
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    el.textContent = from + suffix;
-    requestAnimationFrame(tick);
-  };
-
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (!e.isIntersecting) return;
       const el = e.target;
       io.unobserve(el);
       el.classList.add('in');
-      $$('[data-count]', el).forEach((n) => setTimeout(() => countUp(n), (parseFloat(el.style.getPropertyValue('--d')) || 0) * 1000));
-      // once the entrance has fully finished, drop its delay so card hovers respond instantly
-      if (el.matches('.lift, .job, .chip')) setTimeout(() => el.style.setProperty('--d', '0s'), 3200);
+      // once the entrance has finished, drop its delay so the card hover responds instantly
+      if (el.matches('.job')) setTimeout(() => el.style.setProperty('--d', '0s'), 1600);
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
   $$('[data-reveal], [data-split], [data-unveil]').forEach((el) => io.observe(el));
 
   requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('is-loaded')));
 
-  /* ---------- Scroll-linked: header, parallax, grow, scrub ---------- */
+  /* ---------- Scroll-linked: header, parallax ---------- */
   const header = $('[data-header]');
   const isHome = document.body.classList.contains('page--home');
   const parallax = $$('[data-parallax]');
-  const grows = $$('[data-grow]').map((s) => ({ section: s, target: $('[data-grow-target]', s) }));
-  const scrubs = $$('[data-scrub]');
   let lastY = scrollY, ticking = false;
 
   const update = () => {
@@ -147,21 +130,6 @@
         const over = (img.offsetHeight - box.height) / 2;
         const delta = (box.top + box.height / 2 - vh / 2) / ((vh + box.height) / 2);
         img.style.translate = `0 ${(-clamp(delta, -1, 1) * over).toFixed(1)}px`;
-      });
-
-      grows.forEach(({ section, target }) => {
-        const r = section.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > vh) return;
-        const p = easeOut(clamp((vh - r.top) / (vh * 0.75)));
-        target.style.transform = p >= 1 ? '' : `scale(${(0.9 + 0.1 * p).toFixed(4)})`;
-      });
-
-      scrubs.forEach((el) => {
-        const r = el.getBoundingClientRect();
-        if (r.bottom < -200 || r.top > vh + 200) return;
-        const words = $$('.w', el);
-        const head = clamp((vh * 0.88 - r.top) / (vh * 0.5)) * (words.length + 3);
-        words.forEach((w, i) => { w.style.opacity = (0.22 + 0.78 * clamp(head - i)).toFixed(2); });
       });
     }
   };
