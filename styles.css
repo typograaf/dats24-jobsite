@@ -473,6 +473,14 @@ body { -webkit-user-select: none; user-select: none; }
 .fact dd { font-weight: 700; }
 dl { margin: 0; }
 
+/* ---------- Application process page ---------- */
+
+.proces { display: flex; flex-direction: column; gap: 3.75rem; padding: var(--section) var(--gutter); }
+.proces__lead { max-width: 30rem; }
+.steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
+.step { display: flex; flex-direction: column; gap: 3rem; padding: var(--pad-card-s); border-radius: var(--r-m); background: var(--sand); }
+.step__num { display: block; font-weight: 700; font-size: var(--fs-figure); line-height: 1; letter-spacing: -0.02em; color: var(--green); }
+
 /* ---------- Apply dialog ---------- */
 
 input, textarea { -webkit-user-select: text; user-select: text; }
@@ -632,6 +640,9 @@ input, textarea { -webkit-user-select: text; user-select: text; }
   .vsection { gap: 32px; }
   .list { gap: 22px; }
   .side { position: static; width: 100%; }
+  .proces { gap: 40px; }
+  .steps { grid-template-columns: 1fr; gap: 12px; }
+  .step { gap: 32px; }
 }
 
 @media (max-width: 767px) {

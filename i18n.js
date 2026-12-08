@@ -5,6 +5,10 @@
 window.I18N = {
   title: {
     'Werken bij DATS 24': ['Travailler chez DATS 24', 'Working at DATS 24'],
+    'Zo verloopt je sollicitatie | Werken bij DATS 24': [
+      'Le déroulement de ta candidature | Travailler chez DATS 24',
+      'How applying works | Working at DATS 24',
+    ],
     'Project Coördinator Laadinfrastructuur | Werken bij DATS 24': [
       'Coordinateur de projet Infrastructure de recharge | Travailler chez DATS 24',
       'Project Coordinator Charging Infrastructure | Working at DATS 24',
@@ -114,6 +118,59 @@ window.I18N = {
       'We see the energy transition as the chance to create a more sustainable world. With positive energy we bring people along in the energy transition, without them giving up comfort.',
     ],
     'Hoe we werken': ['Notre façon de travailler', 'How we work'],
+    /* Application process page */
+    'Solliciteren bij DATS 24': [
+      'Postuler chez DATS 24',
+      'Applying at DATS 24',
+    ],
+    'Van vacature tot voorstel: dit mag je van ons verwachten.': [
+      'De l’offre d’emploi à la proposition : voici ce que tu peux attendre de nous.',
+      'From vacancy to offer: this is what you can expect from us.',
+    ],
+    'In vier stappen': [
+      'En quatre étapes',
+      'In four steps',
+    ],
+    'Van eerste klik tot voorstel': [
+      'Du premier clic|à la proposition',
+      'From first click|to offer',
+    ],
+    'Kijk welke jobs er openstaan.': [
+      'Découvre les postes vacants.',
+      'See which jobs are open.',
+    ],
+    'Kies je vacature': [
+      'Choisis ton offre',
+      'Pick your vacancy',
+    ],
+    'Bekijk welke jobs er openstaan. Lees waar je aan de slag gaat, welk profiel we zoeken en wat we je te bieden hebben.': [
+      'Découvre les postes vacants. Lis où tu travailleras, quel profil nous recherchons et ce que nous avons à t’offrir.',
+      'See which jobs are open. Read where you will work, which profile we are looking for and what we have to offer you.',
+    ],
+    'Solliciteer online': [
+      'Postule en ligne',
+      'Apply online',
+    ],
+    'Vul je naam, e-mailadres en telefoonnummer in en voeg je cv toe. Een foto en een motivatie zijn welkom, maar niet verplicht. Je sollicitatie gaat rechtstreeks naar ons rekruteringsteam.': [
+      'Indique ton nom, ton adresse e-mail et ton numéro de téléphone, et ajoute ton CV. Une photo et une lettre de motivation sont les bienvenues, mais pas obligatoires. Ta candidature arrive directement chez notre équipe de recrutement.',
+      'Fill in your name, e-mail address and phone number and add your CV. A photo and a cover letter are welcome, but not required. Your application goes straight to our recruitment team.',
+    ],
+    'We nemen contact op': [
+      'Nous te contactons',
+      'We get in touch',
+    ],
+    'We bekijken je sollicitatie en nemen zo snel mogelijk contact met je op. Past je profiel bij de vacature? Dan nodigen we je uit voor een gesprek.': [
+      'Nous examinons ta candidature et te contactons le plus vite possible. Ton profil correspond à l’offre ? Alors nous t’invitons à un entretien.',
+      'We review your application and get in touch as soon as possible. Does your profile match the vacancy? Then we invite you for a conversation.',
+    ],
+    'We leren elkaar kennen': [
+      'Nous faisons connaissance',
+      'We get to know each other',
+    ],
+    'Tijdens het gesprek maken we kennis: jij met ons, wij met jou. Eerlijk en duidelijk, zonder omwegen. Klikt het langs beide kanten? Dan krijg je van ons een voorstel.': [
+      'Pendant l’entretien, nous faisons connaissance : toi avec nous, nous avec toi. Honnêtement et clairement, sans détours. Le courant passe des deux côtés ? Alors tu reçois une proposition de notre part.',
+      'During the conversation we get to know each other: you us, and we you. Honest and clear, no detours. Does it click on both sides? Then you receive an offer from us.',
+    ],
     'Samenwerking begint bij samenhang': ['La collaboration commence|par la cohésion', 'Collaboration starts|with cohesion'],
     'Eerlijk en duidelijk': ['Honnête et clair', 'Honest and clear'],
     'We vinden dat elke vraag een eerlijk en duidelijk antwoord moet krijgen.': [
