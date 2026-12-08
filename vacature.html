@@ -172,16 +172,16 @@
             <p class="eyebrow eyebrow--green" data-t>Solliciteren</p>
             <h2 class="h3" id="apply-title" data-apply-title>Project Coördinator Laadinfrastructuur</h2>
           </div>
-          <label class="field"><span class="field__label" data-t>Volledige naam *</span>
+          <label class="field is-required"><span class="field__label" data-t>Volledige naam</span>
             <input type="text" name="candidate[name]" autocomplete="name" required></label>
           <div class="field-row">
-            <label class="field"><span class="field__label" data-t>E-mailadres *</span>
+            <label class="field is-required"><span class="field__label" data-t>E-mailadres</span>
               <input type="email" name="candidate[email]" autocomplete="email" inputmode="email" required></label>
-            <label class="field"><span class="field__label" data-t>Telefoonnummer *</span>
+            <label class="field is-required"><span class="field__label" data-t>Telefoonnummer</span>
               <input type="tel" name="candidate[phone]" autocomplete="tel" inputmode="tel" placeholder="+32" required></label>
           </div>
           <div class="field-row">
-            <label class="field field--file"><span class="field__label" data-t>Cv *</span>
+            <label class="field field--file is-required"><span class="field__label" data-t>Cv</span>
               <input type="file" name="candidate[cv]" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" required>
               <span class="field__drop"><span class="field__file" data-file data-t>Bestand kiezen</span><span class="field__hint" data-t>PDF, DOC, DOCX, JPEG of PNG tot 50 MB</span></span></label>
             <label class="field field--file"><span class="field__label" data-t>Foto</span>
@@ -190,6 +190,7 @@
           </div>
           <label class="field"><span class="field__label" data-t>Motivatie</span>
             <textarea name="candidate[cover_letter]" rows="4"></textarea></label>
+          <div class="apply__questions" data-apply-questions hidden></div>
           <p class="apply__error" role="alert" data-apply-error hidden></p>
           <button class="btn btn--block" type="submit" data-apply-submit>
             <span class="btn__label">Versturen</span>

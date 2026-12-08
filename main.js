@@ -183,7 +183,8 @@
     $('.select__btn', s).setAttribute('aria-expanded', 'false');
   });
   selects.forEach((sel) => {
-    const btn = $('.select__btn', sel), label = $('[data-label]', sel), options = $$('[role="option"]', sel);
+    const btn = $('.select__btn', sel), label = $('[data-label]', sel);
+    const options = () => $$('[role="option"]', sel);
     const isLang = sel.dataset.select === 'lang';
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -192,22 +193,25 @@
       sel.classList.toggle('is-open', open);
       btn.setAttribute('aria-expanded', open);
     });
-    options.forEach((opt) => opt.addEventListener('click', () => {
+    // delegated: the filter menus are rebuilt from the live vacancies
+    sel.addEventListener('click', (e) => {
+      const opt = e.target.closest('[role="option"]');
+      if (!opt) return;
       const value = opt.dataset.value;
       closeAll();
       btn.focus({ preventScroll: true });
       if (isLang) { setLang(value.toLowerCase()); return; }
-      options.forEach((o) => o.setAttribute('aria-selected', o === opt));
+      options().forEach((o) => o.setAttribute('aria-selected', o === opt));
       label.textContent = opt.textContent;
       sel.dataset.value = value;
       sel.classList.toggle('has-value', !!value);
       sel.dispatchEvent(new CustomEvent('select:change', { bubbles: true }));
-    }));
+    });
     sel.addEventListener('keydown', (e) => {
       if (!sel.classList.contains('is-open')) return;
-      const idx = options.indexOf(document.activeElement);
-      if (e.key === 'ArrowDown') { e.preventDefault(); options[(idx + 1) % options.length].focus(); }
-      if (e.key === 'ArrowUp') { e.preventDefault(); options[(idx - 1 + options.length) % options.length].focus(); }
+      const list = options(), idx = list.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); list[(idx + 1) % list.length].focus(); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); list[(idx - 1 + list.length) % list.length].focus(); }
     });
   });
   document.addEventListener('click', () => closeAll());
@@ -217,10 +221,30 @@
     $$('[role="option"]', sel).forEach((o) => o.setAttribute('aria-selected', o.dataset.value.toLowerCase() === lang));
   });
 
+  /* ---------- Recruitee (the system behind dats24.recruitee.com) ----------
+     Vacancies, their application-form settings and the applications themselves all go
+     through the Careers Site API. TOKEN: Recruitee makes the X-Careers-Sites-Token header
+     mandatory on 10 February 2027; fill it in here (or point API at a proxy that adds it). */
+  const API = 'https://dats24.recruitee.com/api/offers/';
+  const TOKEN = '';
+  const api = (path, init = {}) => fetch(API + path, TOKEN ? { ...init, headers: { 'X-Careers-Sites-Token': TOKEN } } : init);
+  const DEFAULT_JOB = 'project-coordinator-laadinfrastructuur';
+  const ui = (key) => (I.ui && I.ui[key] ? I.ui[key][lang] : '');
+  const t = (nl) => { const tr = I.strings[nl]; return lang === 'nl' || !tr ? nl : tr[LANGS.indexOf(lang) - 1]; };
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // a field in the visitor's language when Recruitee has one, otherwise the vacancy's own
+  const tx = (obj, key) => { const tr = obj.translations && obj.translations[lang]; return (tr && tr[key]) || obj[key] || ''; };
+  const countryName = (o) => {
+    try { return new Intl.DisplayNames([lang], { type: 'region' }).of(o.country_code) || o.country || ''; } catch (e) { return o.country || ''; }
+  };
+  const regionName = (o) => (I.regions && I.regions[o.state_code] ? I.regions[o.state_code][lang] : o.state_name) || '';
+  const modeName = (o) => ui(o.hybrid ? 'hybrid' : o.remote ? 'remote' : 'onsite');
+  const dropStale = () => { for (let i = i18nItems.length - 1; i >= 0; i--) if (!i18nItems[i].el.isConnected) i18nItems.splice(i, 1); };
+
   /* ---------- Vacature carousel ---------- */
   const jobs = $('[data-jobs]');
   if (jobs) {
-    const cards = $$('.job', jobs);
+    let cards = $$('.job', jobs);
     const bar = $('[data-jobs-bar]'), prev = $('[data-jobs-prev]'), next = $('[data-jobs-next]');
     const count = $('[data-job-count]'), empty = $('[data-jobs-empty]');
     const visible = () => cards.filter((c) => !c.classList.contains('is-out'));
@@ -296,7 +320,7 @@
     const applyFilters = () => {
       const active = filters.map((f) => [f.dataset.key, f.dataset.value || '']).filter(([, val]) => val);
       cards.forEach((card) => {
-        const ok = active.every(([key, val]) => (card.dataset[key] || '').split(' ').includes(val));
+        const ok = active.every(([key, val]) => (card.dataset[key] || '').split('|').includes(val));
         card.classList.toggle('is-out', !ok);
         card.setAttribute('aria-hidden', !ok);
         card.tabIndex = ok ? 0 : -1;
@@ -308,14 +332,69 @@
       setTimeout(sync, 750);
     };
     document.addEventListener('select:change', (e) => e.target.dataset.select === 'filter' && applyFilters());
+
+    // live list: the cards in the HTML are only the fallback for when Recruitee cannot be reached
+    const JOB_IMG = { 'energy-grid-development-manager': 1, 'freelance-indirect-procurement-specialist': 2, [DEFAULT_JOB]: 3, 'senior-indirect-procurement-specialist-1': 4 };
+    const FILTER_VALUE = { country: (o) => o.country_code, city: (o) => o.city, dept: (o) => o.department };
+    const FILTER_LABEL = { country: (o) => countryName(o), city: (o) => t(o.city), dept: (o) => t(o.department) };
+    let live = null;
+    const paintJobs = () => {
+      if (!live) return;
+      cards.forEach((card, i) => {
+        const o = live[i];
+        $('.job__meta', card).textContent = [modeName(o), [t(o.city || ''), regionName(o), countryName(o)].filter(Boolean).join(', ')].filter(Boolean).join('  ·  ');
+        $('.job__title', card).textContent = tx(o, 'title');
+        $('.btn__label', card).textContent = t('Bekijk vacature');
+      });
+      filters.forEach((sel) => {
+        const key = sel.dataset.key, seen = new Map();
+        live.forEach((o) => { const val = FILTER_VALUE[key](o); if (val && !seen.has(val)) seen.set(val, FILTER_LABEL[key](o)); });
+        const current = sel.dataset.value || '';
+        const options = [['', t(sel.dataset.all)], ...[...seen].sort((a, b) => a[1].localeCompare(b[1]))];
+        $('.menu', sel).innerHTML = options.map(([val, text]) => `<button type="button" role="option" data-value="${esc(val)}" aria-selected="${val === current}">${esc(text)}</button>`).join('');
+        $('[data-label]', sel).textContent = (options.find(([val]) => val === current) || options[0])[1];
+      });
+      if (!live.length) empty.textContent = ui('none');
+    };
+    api('')
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
+      .then((data) => {
+        if (!Array.isArray(data.offers)) return;
+        const offers = data.offers.filter((o) => !o.status || o.status === 'published');
+        const shown = cards.some((c) => c.classList.contains('in'));
+        const gap = parseFloat(jobs.dataset.stagger) || 0.05;
+        jobs.innerHTML = offers.map((o, i) => `
+        <a class="job${shown ? ' in' : ''}" href="vacature.html${o.slug === DEFAULT_JOB ? '' : `?job=${encodeURIComponent(o.slug)}`}" data-reveal data-country="${esc(o.country_code)}" data-city="${esc(o.city)}" data-dept="${esc(o.department)}" draggable="false" style="--d:${shown ? 0 : (i * gap).toFixed(2)}s">
+          <div class="job__media" aria-hidden="true"><img src="assets/job-${JOB_IMG[o.slug] || (i % 4) + 1}.webp" alt="" loading="lazy"></div>
+          <div class="job__space"></div>
+          <div class="job__panel">
+            <p class="job__meta"></p>
+            <h3 class="job__title"></h3>
+            <span class="btn"><span class="btn__label"></span><span class="btn__arrow" aria-hidden="true"><span>→</span><span>→</span></span></span>
+          </div>
+        </a>`).join('');
+        cards = $$('.job', jobs);
+        if (!shown) cards.forEach((c) => io.observe(c));
+        filters.forEach((sel) => { sel.dataset.value = ''; sel.classList.remove('has-value'); });
+        live = offers;
+        paintJobs();
+        dropStale();
+        if (!offers.length) { const i = i18nItems.findIndex((it) => it.el === empty); if (i >= 0) i18nItems.splice(i, 1); }
+        langHooks.unshift(paintJobs);
+        setCount();
+        empty.classList.toggle('is-on', !offers.length);
+        jobs.scrollLeft = 0;
+        sync();
+      })
+      .catch(() => { /* keep the cards from the HTML */ });
   }
 
-  /* ---------- Vacancy data + application (Recruitee, the system behind dats24.recruitee.com) ---------- */
-  const API = 'https://dats24.recruitee.com/api/offers/';
-  const DEFAULT_JOB = 'project-coordinator-laadinfrastructuur';
+  /* ---------- Vacancy page + application form ---------- */
   const jobSlug = (new URLSearchParams(location.search).get('job') || DEFAULT_JOB).replace(/[^a-z0-9-]/gi, '') || DEFAULT_JOB;
-  const ui = (key) => (I.ui && I.ui[key] ? I.ui[key][lang] : '');
   const vcontent = $('[data-vcontent]');
+  const dlg = $('[data-apply]');
+  let offer = null;
+  const offerHooks = [];
 
   const cleanHtml = (html) => {
     const d = new DOMParser().parseFromString(html || '', 'text/html');
@@ -332,62 +411,131 @@
     $$('h2, h4', d.body).forEach((h) => { const n = d.createElement('h3'); n.append(...h.childNodes); h.replaceWith(n); });
     return d.body.innerHTML;
   };
+  const plainHtml = (html) => new DOMParser().parseFromString(html || '', 'text/html').body.textContent.replace(/\s+/g, ' ').trim();
 
   if (vcontent && jobSlug !== DEFAULT_JOB) {
-    let offer = null;
-    const main = $('main');
-    const renderMeta = () => {
-      if (!offer) return;
-      const mode = ui(offer.hybrid ? 'hybrid' : offer.remote ? 'remote' : 'onsite');
+    let shown = null;
+    const renderOffer = () => {
+      const title = tx(offer, 'title');
+      document.title = `${title} | ${document.title.split(' | ').pop()}`;
+      const mode = modeName(offer), city = t(offer.city || ''), country = countryName(offer), dept = t(offer.department || '');
       const chips = $$('.chip > span');
-      const place = [offer.city, offer.state_name, offer.country].filter(Boolean).join(', ');
-      [mode, place, offer.department].forEach((t, i) => { if (chips[i]) { chips[i].textContent = t || ''; chips[i].parentElement.hidden = !t; } });
+      [mode, [city, regionName(offer), country].filter(Boolean).join(', '), dept].forEach((text, i) => { if (chips[i]) { chips[i].textContent = text; chips[i].parentElement.hidden = !text; } });
       const facts = $$('.fact dd');
-      [[offer.city, offer.country].filter(Boolean).join(', '), mode, offer.department].forEach((t, i) => { if (facts[i]) { facts[i].textContent = t || ''; facts[i].parentElement.hidden = !t; } });
+      [[city, country].filter(Boolean).join(', '), mode, dept].forEach((text, i) => { if (facts[i]) { facts[i].textContent = text; facts[i].parentElement.hidden = !text; } });
       if (facts[3]) facts[3].parentElement.hidden = true;
+      // the text itself only changes when Recruitee has a version in this language
+      const src = (offer.translations && offer.translations[lang]) || offer;
+      if (src === shown) return;
+      shown = src;
+      const h1 = $('.vhero__title');
+      h1.textContent = title;
+      splitWords(h1);
+      $('[data-apply-title]').textContent = title;
+      vcontent.innerHTML = `<section class="vsection"><div class="vrich">${cleanHtml(tx(offer, 'description'))}${cleanHtml(tx(offer, 'requirements'))}</div></section>`;
     };
-    fetch(API + jobSlug)
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
-      .then((data) => {
-        offer = data.offer;
-        // this content now comes from the vacancy itself, so take it out of the page translations
-        for (let i = i18nItems.length - 1; i >= 0; i--) {
-          if (i18nItems[i].el.closest('.vhero__title, .chips, .facts, [data-vcontent], [data-apply-title]')) i18nItems.splice(i, 1);
-        }
-        const h1 = $('.vhero__title');
-        h1.textContent = offer.title;
-        splitWords(h1);
-        $('[data-apply-title]').textContent = offer.title;
-        document.title = `${offer.title} | ${document.title.split(' | ').pop()}`;
-        vcontent.innerHTML = `<section class="vsection"><div class="vrich">${cleanHtml(offer.description)}${cleanHtml(offer.requirements)}</div></section>`;
-        renderMeta();
-        langHooks.push(renderMeta);
-        doc.classList.remove('is-loading-job');
-      })
-      .catch(() => location.replace('vacature.html'));
+    offerHooks.push(() => {
+      // this content now comes from the vacancy itself, so take it out of the page translations
+      for (let i = i18nItems.length - 1; i >= 0; i--) {
+        if (i18nItems[i].el.closest('.vhero__title, .chips, .facts, [data-vcontent], [data-apply-title]')) i18nItems.splice(i, 1);
+      }
+      renderOffer();
+      langHooks.push(renderOffer);
+      doc.classList.remove('is-loading-job');
+    });
   }
 
-  const dlg = $('[data-apply]');
   if (dlg) {
     const form = $('[data-apply-form]', dlg), done = $('[data-apply-done]', dlg), err = $('[data-apply-error]', dlg), submit = $('[data-apply-submit]', dlg);
-    const files = $$('input[type="file"]', form);
-    const showFiles = () => files.forEach((input) => {
-      const field = input.closest('.field'), name = $('[data-file]', field);
+    const qbox = $('[data-apply-questions]', form);
+    let questions = [], official = false;
+
+    const showFiles = () => $$('input[type="file"]', form).forEach((input) => {
+      const field = input.closest('.field');
       field.classList.toggle('has-file', input.files.length > 0);
-      if (input.files.length) name.textContent = input.files[0].name;
+      $('[data-file]', field).textContent = input.files.length ? input.files[0].name : t('Bestand kiezen');
     });
-    files.forEach((input) => input.addEventListener('change', () => {
-      if (!input.files.length) { const it = i18nItems.find((x) => x.el === $('[data-file]', input.closest('.field'))); if (it) it.el.innerHTML = lang === 'nl' ? it.nl : it[lang]; }
-      showFiles();
-      input.closest('.field').classList.remove('is-invalid');
-    }));
+    form.addEventListener('change', (e) => { if (e.target.type === 'file') showFiles(); });
     langHooks.push(showFiles);
-    form.addEventListener('input', (e) => { const f = e.target.closest('.field'); if (f) f.classList.remove('is-invalid'); });
+    const clearInvalid = (e) => { const f = e.target.closest('.field'); if (f) f.classList.remove('is-invalid'); };
+    form.addEventListener('input', clearInvalid);
+    form.addEventListener('change', clearInvalid);
+
+    // the fields and questions follow what recruiters set for this vacancy in Recruitee
+    const fileField = () => '<span class="field__drop"><span class="field__file" data-file></span></span>';
+    const paintQuestions = () => {
+      questions.forEach((q) => {
+        const box = $(`[data-q="${q.id}"]`, qbox);
+        const body = tx(q, 'body');
+        const label = $('[data-q-body]', box);
+        if (label) label.textContent = plainHtml(body) + (q.kind === 'salary' && q.options && q.options.currency ? ` (${q.options.currency})` : '');
+        const rich = box.matches('[data-q-html]') ? box : $('[data-q-html]', box);
+        if (rich) rich.innerHTML = cleanHtml(body);
+        $$('[data-q-opt]', box).forEach((el) => {
+          const key = el.dataset.qOpt;
+          el.textContent = key === 'yes' || key === 'no' ? ui(key) : plainHtml(tx(q.open_question_options[+key], 'body'));
+        });
+      });
+      showFiles();
+    };
+    const buildQuestions = () => {
+      const all = (offer.open_questions || []).slice().sort((a, b) => (a.position || 0) - (b.position || 0));
+      // a video answer or a choice of work location cannot be sent from here: use Recruitee's own form then
+      official = all.some((q) => q.kind === 'video' && q.required)
+        || !!(offer.location_question_visible && offer.locations_question_required && (offer.locations || []).length > 1);
+      questions = all.filter((q) => q.kind !== 'video');
+      qbox.innerHTML = questions.map((q) => {
+        const cls = `${q.required ? ' is-required' : ''}" data-q="${q.id}`;
+        const label = '<span class="field__label" data-q-body></span>';
+        const choice = (type, key) => `<label class="choice"><input type="${type}" name="_q${q.id}" value="${key}"><span data-q-opt="${key}"></span></label>`;
+        switch (q.kind) {
+          case 'infobox': return `<div class="apply__info" data-q="${q.id}" data-q-html></div>`;
+          case 'text': return `<label class="field${cls}">${label}<textarea rows="4"></textarea></label>`;
+          case 'number': case 'salary': return `<label class="field${cls}">${label}<input type="text" inputmode="decimal"></label>`;
+          case 'date': return `<label class="field${cls}">${label}<input type="date"></label>`;
+          case 'file': return `<label class="field field--file${cls}">${label}<input type="file">${fileField()}</label>`;
+          case 'single_choice': return `<div class="field field--choice${cls}" role="radiogroup">${label}${(q.open_question_options || []).map((o, i) => choice('radio', i)).join('')}</div>`;
+          case 'multi_choice': return `<div class="field field--choice${cls}" role="group">${label}${(q.open_question_options || []).map((o, i) => choice('checkbox', i)).join('')}</div>`;
+          case 'boolean': return `<div class="field field--choice${cls}" role="radiogroup">${label}${choice('radio', 'yes')}${choice('radio', 'no')}</div>`;
+          case 'legal': return `<div class="field field--choice field--legal${cls}"><label class="choice"><input type="checkbox" name="_q${q.id}"><span data-q-html></span></label></div>`;
+          default: return `<label class="field${cls}">${label}<input type="text"></label>`;
+        }
+      }).join('');
+      qbox.hidden = !questions.length;
+      paintQuestions();
+    };
+    const answer = (q, box) => {
+      const picked = $$('input:checked', box);
+      switch (q.kind) {
+        case 'infobox': return null;
+        case 'single_choice': return picked.length ? { content: q.open_question_options[+picked[0].value].body } : null;
+        case 'multi_choice': return picked.length ? { multi: picked.map((i) => q.open_question_options[+i.value].body) } : null;
+        case 'boolean': return picked.length ? { flag: picked[0].value === 'yes' ? 'true' : 'false' } : null;
+        case 'legal': return picked.length ? { flag: 'true' } : null;
+        case 'file': { const f = $('input', box).files[0]; return f ? { file: f } : null; }
+        default: { const v = $('input, textarea', box).value.trim(); return v ? { content: v } : null; }
+      }
+    };
+
+    offerHooks.push(() => {
+      ['phone', 'cv', 'photo', 'cover_letter'].forEach((key) => {
+        const input = form.elements[`candidate[${key}]`], mode = offer[`options_${key}`];
+        if (!input || !mode) return;
+        const field = input.closest('.field');
+        field.hidden = input.disabled = mode === 'off';
+        input.required = mode === 'required';
+        field.classList.toggle('is-required', mode === 'required');
+      });
+      buildQuestions();
+      langHooks.push(paintQuestions);
+    });
 
     const fail = (html) => { err.innerHTML = html; err.hidden = false; };
+    const officialUrl = () => (offer && offer.careers_apply_url) || `${API.replace('/api/offers/', '/o/')}${jobSlug}/c/new`;
     const open = () => {
+      if (official) { window.open(officialUrl(), '_blank', 'noopener'); return; }
       err.hidden = true;
-      if (!done.hidden) { done.hidden = true; form.hidden = false; form.reset(); files.forEach((i) => i.dispatchEvent(new Event('change'))); }
+      if (!done.hidden) { done.hidden = true; form.hidden = false; form.reset(); showFiles(); }
       dlg.classList.remove('is-closing');
       if (!dlg.open) dlg.showModal();
     };
@@ -406,33 +554,61 @@
       e.preventDefault();
       err.hidden = true;
       let bad = null, message = '';
-      $$('[required]', form).forEach((input) => {
+      $$('[required]:not(:disabled)', form).forEach((input) => {
         const empty = input.type === 'file' ? !input.files.length : !input.value.trim();
         input.closest('.field').classList.toggle('is-invalid', empty);
         if (empty && !bad) { bad = input; message = ui('required'); }
       });
       const email = form.elements['candidate[email]'];
       if (!bad && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { bad = email; message = ui('email'); email.closest('.field').classList.add('is-invalid'); }
+      const answers = [];
+      questions.forEach((q) => {
+        const box = $(`[data-q="${q.id}"]`, qbox), a = answer(q, box);
+        const missing = !!q.required && !a && q.kind !== 'infobox';
+        box.classList.toggle('is-invalid', missing);
+        if (missing && !bad) { bad = $('input, textarea', box); message = ui('required'); }
+        if (a) answers.push([q.id, a]);
+      });
       if (bad) { fail(message); bad.focus({ preventScroll: false }); return; }
 
       const data = new FormData(form);
-      ['candidate[photo]', 'candidate[cover_letter]'].forEach((key) => {
+      [...data.keys()].forEach((key) => { if (!key.startsWith('candidate[')) data.delete(key); });
+      ['candidate[photo]', 'candidate[cover_letter]', 'candidate[phone]', 'candidate[cv]'].forEach((key) => {
         const v = data.get(key);
-        if (!v || (v instanceof File && !v.size) || (typeof v === 'string' && !v.trim())) data.delete(key);
+        if (v !== null && ((v instanceof File && !v.size) || (typeof v === 'string' && !v.trim()))) data.delete(key);
+      });
+      answers.forEach(([id, a], n) => {
+        const p = `candidate[open_question_answers_attributes][${n}]`;
+        data.append(`${p}[open_question_id]`, id);
+        if (a.content !== undefined) data.append(`${p}[content]`, a.content);
+        if (a.flag !== undefined) data.append(`${p}[flag]`, a.flag);
+        if (a.file) data.append(`${p}[file]`, a.file);
+        if (a.multi) a.multi.forEach((v) => data.append(`${p}[multi_content][]`, v));
       });
       const label = $('.btn__label', submit), idle = label.textContent;
       submit.disabled = true; label.textContent = ui('sending');
-      const official = `<a href="${API.replace('/api/offers/', '/o/')}${jobSlug}/c/new" target="_blank" rel="noopener">${ui('official')}</a>`;
-      fetch(`${API}${jobSlug}/candidates`, { method: 'POST', body: data })
+      const link = `<a href="${esc(officialUrl())}" target="_blank" rel="noopener">${ui('official')}</a>`;
+      api(`${jobSlug}/candidates`, { method: 'POST', body: data })
         .then(async (r) => {
           if (r.ok) { form.hidden = true; done.hidden = false; $('.apply__sheet', dlg).scrollTop = 0; return; }
           const j = await r.json().catch(() => ({}));
           const list = Array.isArray(j.error) ? j.error.join(' · ') : '';
-          fail(list ? list.replace(/</g, '&lt;') : `${ui('failed')} ${official}.`);
+          fail(list ? list.replace(/</g, '&lt;') : `${ui('failed')} ${link}.`);
         })
-        .catch(() => fail(`${ui('failed')} ${official}.`))
+        .catch(() => fail(`${ui('failed')} ${link}.`))
         .finally(() => { submit.disabled = false; label.textContent = idle; });
     });
+  }
+
+  // one request per page view serves both the vacancy text and the form settings
+  if (offerHooks.length) {
+    api(jobSlug)
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then(
+        (data) => { offer = data.offer; offerHooks.forEach((fn) => fn()); },
+        // gone from Recruitee (or unreachable for a vacancy that only exists there): back to the list
+        (status) => { if (status === 404 || jobSlug !== DEFAULT_JOB) location.replace('index.html#vacatures'); },
+      );
   }
 
   /* ---------- Tooltip terms (delegated, so translated text keeps working) ---------- */
